@@ -1,0 +1,19 @@
+{
+  "$schema": "https://github.com/ArshiaJahan/NeonTools/schemas/neontools-plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "neonworkspace",
+  "name": "NEONWORKSPACE",
+  "tagline": "Every project in one neon window: detected by type, side-by-side panes, built-in editor, agent CLI + MCP",
+  "version": "1.0.0",
+  "repo": "ArshiaJahan/NeonWorkspaceManager",
+  "icon": "art/icon_256.png",
+  "kind": "window",
+  "background": true,
+  "launch": {
+    "windows": { "asset": "NEONWORKSPACE_{version}_x64-setup.exe", "installer": "nsis", "exe": "neonworkspacemanager.exe" },
+    "macos": { "asset": "NEONWORKSPACE_{version}_aarch64.dmg", "installer": "dmg", "app": "NEONWORKSPACE.app" }
+  },
+  "cli": { "command": "neonws", "mcp": ["mcp"] },
+  "permissions": ["filesystem:user-folders", "data:local", "shell:open"],
+  "license": "GPL-3.0-or-later"
+}

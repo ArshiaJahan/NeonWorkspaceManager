@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEONWORKSPACE</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="ws.css" />
+  <script type="module" src="ws.js" defer></script>
+</head>
+<body>
+  <div class="frame panel textured brackets">
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <img src="assets/icon_128.png" class="logo" alt="" data-tauri-drag-region onerror="this.style.display='none'" />
+        <div class="wordmark" data-tauri-drag-region>NEON<span>WORKSPACE</span></div>
+        <span class="tag" data-tauri-drag-region>WORKSPACES</span>
+      </div>
+      <div class="title-mid" data-tauri-drag-region>
+        <input id="search" class="search" placeholder="Filter workspaces…  (Ctrl+K)" spellcheck="false" />
+      </div>
+      <div class="title-actions">
+        <button id="add" class="btn primary pad" title="Add a workspace folder">＋ Add workspace</button>
+        <button id="settings-btn" class="btn pad" title="Settings · agent / CLI">⚙ Settings</button>
+        <div class="win-btns">
+          <button id="w-min" class="x" title="Minimise">–</button>
+          <button id="w-max" class="x" title="Maximise">▢</button>
+          <button id="w-close" class="x close" title="Hide to tray (Ctrl+Alt+W brings it back)">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- Workspace rail -->
+      <aside class="rail box">
+        <div id="rail" class="rail-list"></div>
+        <div class="rail-foot">
+          <button id="agent-btn" class="btn sm wide" title="Let your AI agent add workspaces">🤖 Agent &amp; CLI setup</button>
+        </div>
+      </aside>
+
+      <!-- Workspace view -->
+      <main class="main">
+        <div id="welcome" class="welcome box hidden">
+          <img src="assets/icon_256.png" class="welcome-logo" alt="" onerror="this.style.display='none'" />
+          <div class="welcome-title">Keep every workspace one click away</div>
+          <div class="welcome-sub">Add a project folder (or ask your agent to) and NEONWORKSPACE recognises it: Unity, Unreal, Godot, Node, Rust, Python, .NET, ComfyUI, AI agent workspaces, Blender, DAW sessions, Obsidian vaults and more.</div>
+          <div class="row"><button id="welcome-add" class="btn primary pad">＋ Add workspace</button><button id="welcome-agent" class="btn pad">🤖 Set up your agent</button></div>
+        </div>
+
+        <section id="ws" class="ws hidden">
+          <div class="ws-card box">
+            <div class="ws-top">
+              <div id="ws-icon" class="ws-icon"></div>
+              <div class="ws-titles">
+                <div class="ws-name-row"><span id="ws-name" class="ws-name" title="Double-click to rename"></span><span id="ws-kinds" class="kinds"></span></div>
+                <div id="ws-path" class="ws-path mono" title="Click to copy"></div>
+              </div>
+              <div class="ws-tools">
+                <button id="ws-pin" class="ibtn" title="Pin to the top">★</button>
+                <button id="ws-refresh" class="ibtn" title="Refresh">⟳</button>
+                <button id="ws-remove" class="ibtn del" title="Remove from NEONWORKSPACE (the folder is untouched)">✕</button>
+              </div>
+            </div>
+            <div id="ws-facts" class="facts"></div>
+            <div id="ws-actions" class="actions"></div>
+            <div id="ws-pins" class="pins"></div>
+          </div>
+
+          <div class="work">
+            <div id="panes" class="panes"></div>
+            <div id="drawer" class="drawer box hidden">
+              <div class="drawer-head">
+                <div id="tabs" class="tabs"></div>
+                <button id="drawer-close" class="x" title="Close editor">✕</button>
+              </div>
+              <div class="drawer-tools">
+                <span id="ed-path" class="ed-path mono"></span>
+                <button id="ed-mode" class="btn sm">Preview</button>
+                <button id="ed-find" class="btn sm" title="Find (Ctrl+F)">Find</button>
+                <button id="ed-save" class="btn primary sm" title="Save (Ctrl+S)">Save</button>
+              </div>
+              <div id="findbar" class="findbar hidden"><input id="find-in" placeholder="Find…" spellcheck="false" /><span id="find-count" class="dim"></span><button id="find-next" class="btn sm">Next</button></div>
+              <div id="editor-wrap" class="editor-wrap">
+                <pre id="gutter" class="gutter mono"></pre>
+                <textarea id="editor" class="editor mono" spellcheck="false" wrap="off"></textarea>
+              </div>
+              <div id="preview" class="preview hidden"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- context menu -->
+    <div id="menu" class="menu hidden"></div>
+    <!-- prompt / confirm -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-box panel brackets">
+        <div class="sec-head"><span class="tag" id="modal-tag">RENAME</span><span id="modal-title" class="sec-title"></span></div>
+        <div id="modal-body"></div>
+        <input id="modal-input" type="text" spellcheck="false" />
+        <div class="row end"><button id="modal-cancel" class="btn sm">Cancel</button><button id="modal-ok" class="btn primary sm">OK</button></div>
+      </div>
+    </div>
+    <!-- settings -->
+    <div id="settings" class="modal hidden">
+      <div class="modal-box wide panel brackets">
+        <div class="sec-head"><span class="tag">SETTINGS</span><span class="sec-title">NEONWORKSPACE</span><button id="settings-close" class="x">✕</button></div>
+        <div class="set-grid">
+          <div class="set"><label>Hidden files</label><div class="seg" id="set-hidden"><button data-v="1">Show</button><button data-v="0">Hide</button></div></div>
+          <div class="set"><label>Build / cache folders</label><div class="seg" id="set-noise"><button data-v="dim">Dim</button><button data-v="hide">Hide</button><button data-v="show">Normal</button></div></div>
+          <div class="set"><label>Editor font size</label><div class="seg" id="set-font"><button data-v="12">12</button><button data-v="13">13</button><button data-v="14">14</button><button data-v="16">16</button></div></div>
+          <div class="set"><label>Start at login</label><div class="seg" id="set-auto"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+          <div class="set span2"><label>VS Code command</label><input id="set-code" type="text" spellcheck="false" /></div>
+        </div>
+        <div class="sec-head" id="agent-sec"><span class="tag">AGENT &amp; CLI</span><span class="sec-title">Let your AI agent add workspaces</span></div>
+        <div class="agent">
+          <div class="step"><b>1 · Command line</b><span class="dim">Installs <code>neonws</code> for your user (adds one folder to your PATH).</span><button id="cli-install" class="btn sm">Install neonws</button><span id="cli-state" class="dim"></span></div>
+          <div class="step"><b>2 · MCP server</b><span class="dim">Register it with Claude Code (run once in a terminal):</span>
+            <div class="code-row"><code id="mcp-cmd" class="mono"></code><button id="mcp-copy" class="btn sm">Copy</button></div></div>
+          <div class="step"><b>3 · Tell your agent</b><span class="dim">Paste into CLAUDE.md / AGENTS.md:</span>
+            <div class="code-row"><pre id="snippet" class="mono"></pre><button id="snippet-copy" class="btn sm">Copy</button></div></div>
+          <div class="dim small">Registry: <span id="data-dir" class="mono"></span></div>
+        </div>
+        <div class="row end"><button id="quit" class="btn magenta sm">Quit NEONWORKSPACE</button></div>
+      </div>
+    </div>
+    <div id="toast" class="toast"></div>
+  </div>
+</body>
+</html>
