@@ -82,6 +82,17 @@ MCP tools: `list_workspaces`, `add_workspace`, `remove_workspace`, `describe_wor
 
 <p align="center"><img src="docs/img/neonworkspace-agent.png" alt="Agent setup: CLI, MCP server, CLAUDE.md snippet" width="980" /></p>
 
+## Works with the other Neon apps
+
+The NeonTools apps can see each other's windows and arrange themselves so they never overlap. Nothing needs setting up.
+
+- **NEONREMEMBER** and **NEONCAP** sit in the **bottom-right corner, right above the taskbar**, stacked on top of each other. Whichever you opened first sits at the bottom. Close one and the others slide down. If the screen is too short for both, the newer one gets a little shorter, or moves into a second column.
+- **NEONCLIPBOARD** docks to its edge right beside that corner stack.
+- **Big windows** (NEONTASKS, NEONWORKSPACE, NEONDISK) keep out of the space those panels use. The maximize button fills only the free area, and a window that had to shrink grows back when a panel closes. Drop one next to another Neon window and it snaps alongside.
+- If you have Windows' **Text size** setting enlarged, the narrow panels zoom their contents to fit instead of cutting text off.
+
+<p align="center"><img src="docs/img/neon-docking.png" alt="Neon apps docked together: corner stack, clipboard beside it, big window making room" width="980" /></p>
+
 ## Data and privacy
 
 Everything stays on your machine. The workspace list and settings are stored in `registry.json` in your app-data folder (`%APPDATA%\NeonWorkspace` on Windows, `~/Library/Application Support/NeonWorkspace` on macOS). NEONWORKSPACE never uploads anything. Deletes always go to the Recycle Bin / Trash.

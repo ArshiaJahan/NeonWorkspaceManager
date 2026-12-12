@@ -1,6 +1,7 @@
 // NEONWORKSPACE — neon workspace manager. Part of NeonTools.
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod neondock;
 pub mod cli;
 mod fsops;
 mod gitinfo;
@@ -435,7 +436,17 @@ fn hide_window(app: AppHandle) {
 
 #[tauri::command(async)]
 fn quit(app: AppHandle) {
+    neondock::shutdown();
     app.exit(0);
+}
+
+/// Maximize button: fills the screen minus any docked Neon panels (NeonDock).
+#[tauri::command(async)]
+fn toggle_max(app: tauri::AppHandle) {
+    use tauri::Manager;
+    if let Some(w) = app.get_webview_window("main") {
+        neondock::toggle_max(&w);
+    }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -447,6 +458,7 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            neondock::start(app.handle(), "neonworkspace", "main", neondock::Kind::Window, None, None);
             let h = app.handle().clone();
             for w in st().lock().reg.workspaces.clone() {
                 allow_asset_dir(&h, &w.path);
@@ -472,6 +484,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            toggle_max,
             boot,
             add_workspace,
             remove_workspace,
